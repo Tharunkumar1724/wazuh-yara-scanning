@@ -1,0 +1,11 @@
+<command>
+  <name>yara_fim_win</name>
+  <executable>yara_fim.cmd</executable>
+  <timeout_allowed>no</timeout_allowed>
+</command>
+
+<active-response>
+  <command>yara_fim_win</command>
+  <location>local</location>
+  <rules_id>100310,100311</rules_id>
+</active-response>

@@ -1,0 +1,20 @@
+<group name="yara,">
+  <rule id="100950" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="yara_scan.rule" type="pcre2">.+</field>
+    <description>YARA match: $(yara_scan.rule) in $(yara_scan.file)</description>
+  </rule>
+</group>
+
+<group name="syscheck,yara_win,">
+  <rule id="100310" level="7">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\(windows\\temp|users\\[^\\]+\\(downloads|appdata\\local\\temp))\\</field>
+    <description>File modified in a YARA-monitored Windows path</description>
+  </rule>
+  <rule id="100311" level="7">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\(windows\\temp|users\\[^\\]+\\(downloads|appdata\\local\\temp))\\</field>
+    <description>File added to a YARA-monitored Windows path</description>
+  </rule>
+</group>

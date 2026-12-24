@@ -1,0 +1,10 @@
+[Unit]
+Description=YARA scan (Wazuh) - daily, recent files
+
+[Service]
+Type=oneshot
+Environment=DAYS=2
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=50%
+ExecStart=/usr/bin/flock -n /run/yara-scan.lock /var/ossec/active-response/bin/yara_scan.sh

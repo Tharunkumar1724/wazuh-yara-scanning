@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly YARA full scan
+
+[Timer]
+OnCalendar=Sun *-*-* 03:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

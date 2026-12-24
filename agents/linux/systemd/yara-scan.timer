@@ -1,0 +1,11 @@
+[Unit]
+Description=Run YARA scan daily and after boot
+
+[Timer]
+OnBootSec=10min
+OnCalendar=*-*-* 02:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

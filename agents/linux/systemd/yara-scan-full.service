@@ -1,0 +1,9 @@
+[Unit]
+Description=YARA full scan (weekly)
+
+[Service]
+Type=oneshot
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=50%
+ExecStart=/usr/bin/flock -n /run/yara-scan.lock /var/ossec/active-response/bin/yara_scan.sh

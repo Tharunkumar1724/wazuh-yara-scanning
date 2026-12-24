@@ -1,0 +1,18 @@
+# build output and binaries
+*.deb
+*.exe
+*.zip
+*.tar.gz
+# YARA rules (pulled at runtime, separately licensed)
+*.yar
+*.yara
+*.yarc
+signature-base/
+staging/
+# runtime state and logs
+*.log
+yara_seen.txt
+# secrets
+.env
+*.pem
+*.key
